@@ -1,0 +1,112 @@
+<table id="structuresTable" class="table table-bordered table-striped align-middle">
+    <thead class="bg-primary text-white">
+        <tr>
+            <th>#</th>
+            <th>Acronyme</th>
+            <th>Nom complet</th>
+            <th>Date création</th>
+            <th>Pays</th>
+            <th>Région</th>
+            <th>Province</th>
+            <th>Zone d’intervention</th>
+            <th>Catégorie juridique</th>
+            <th>Profil cible</th>
+            <th>Email</th>
+            <th>Téléphone</th>
+            <th>Domaine(s)</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach ($structures as $structure)
+            <tr>
+                <td>{{ $loop->iteration }}</td>
+                <td>{{ $structure->acronyme }}</td>
+                <td>{{ $structure->nom }}</td>
+                <td>{{ $structure->date_creation }}</td>
+                <td>{{ $structure->pays }}</td>
+                <td>{{ $structure->region }}</td>
+                <td>{{ $structure->province }}</td>
+                <td>{{ $structure->zone_intervention }}</td>
+                <td>{{ $structure->categorie_juridique }}</td>
+                <td>{{ $structure->profil_cible }}</td>
+                <td>{{ $structure->email }}</td>
+                <td>{{ $structure->telephone }}</td>
+                <td>
+                    @foreach($structure->domaines_structure as $domaine)
+                        <span class="badge bg-info text-white">{{ $domaine->nom_domaine }}</span>
+                    @endforeach
+                </td>
+                <td>
+                    <span class="badge {{ $structure->statut == 'actif' ? 'bg-success' : 'bg-secondary' }}">
+                        {{ ucfirst($structure->statut) }}
+                    </span>
+                </td>
+                <td>
+                    <a href="{{ route('structures.show', $structure->id) }}" class="btn btn-sm btn-primary" title="Afficher">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                    <a href="{{ route('structures.edit', $structure->id) }}" class="btn btn-sm btn-warning" title="Modifier">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    <form action="{{ route('structures.destroy', $structure->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette structure ?');">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-sm btn-danger" title="Supprimer">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        @endforeach
+    </tbody>
+</table>
+
+
+                <table id="structuresTable" class="table table-bordered table-striped align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Acronyme</th>
+                            <th>Date de création</th>
+                            <th>Pays</th>
+                            <th>Catégorie juridique</th>
+                            <th>Contact</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($structures as $index => $structure)
+                            <tr>
+                                <td>{{ $index + 1 }}</td>
+                                <td>
+                                    <span data-bs-toggle="tooltip" title="{{ $structure->nom_structure }}">
+                                        {{ $structure->acronyme }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {{ $structure->date_creation ? \Carbon\Carbon::parse($structure->date_creation)->format('d/m/Y') : 'N/A' }}
+                                </td>
+                                <td>{{ $structure->pays }}</td>
+                                <td>{{ $structure->categorie_juridique }}</td>
+                                <td>{{ $structure->telephone }}</td>
+                                <td class="text-nowrap">
+                                    <a href="{{ route('structures.show', $structure->id) }}" class="btn btn-sm btn-primary" title="Afficher">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="{{ route('structures.edit', $structure->id) }}" class="btn btn-sm btn-warning" title="Modifier">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <form action="{{ route('structures.destroy', $structure->id) }}" method="POST" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette structure ?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-sm btn-danger" title="Supprimer">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
